@@ -19,13 +19,12 @@ A fast, good-looking one-page **personal brand / portfolio site** that you set u
 ## Quick start (5 minutes, no coding tools needed)
 
 1. Click the green **Use this template** button at the top of this repository → **Create a new repository**. Make it **Public** and give it a name, e.g. `portfolio`.
-2. **Switch on auto-build (one time).** In your new repository choose **Add file → Create new file**, type the name `.github/workflows/build.yml` (typing the slashes creates the folders), paste in the contents of [`docs/build.yml`](docs/build.yml) and commit. This small GitHub Action rebuilds your page whenever you change `config.js` or a photo. (Skip this step if you prefer to build on your own computer, see *Working on your computer*.)
-3. Open [`config.js`](config.js), click the ✏️ pencil, and replace the placeholder text with your own. Click **Commit changes**.
-4. Upload your photo: open the `assets` folder → **Add file → Upload files** → drop in a square picture, e.g. `me.jpg`. Then set `photo: "assets/me.jpg"` in `config.js`.
-5. Turn on GitHub Pages: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save.**
-6. Wait about a minute. Your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
+2. Open [`config.js`](config.js), click the ✏️ pencil, and replace the placeholder text with your own. Click **Commit changes**.
+3. Upload your photo: open the `assets` folder → **Add file → Upload files** → drop in a square picture, e.g. `me.jpg`. Then set `photo: "assets/me.jpg"` in `config.js`.
+4. Turn on GitHub Pages: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save.**
+5. Wait about a minute. Your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
 
-Each time you commit a change to `config.js` or `assets/`, the *Build site* Action (**Actions** tab) rebuilds the page in about 30 seconds and commits the result. You do not need to install anything.
+Each time you commit a change to `config.js` or `assets/`, the *Build site* Action (**Actions** tab) rebuilds the page in about 30 seconds and commits the result ("Build site from config.js"), and GitHub Pages republishes it a minute later. You do not need to install anything. Editing only the README does not trigger a build.
 
 > If the Action cannot push (rare, mostly on organisation accounts): **Settings → Actions → General → Workflow permissions → Read and write permissions**, then re-run it from the Actions tab.
 
@@ -41,7 +40,7 @@ styles.css, script.js ─► npm run minify ─► styles.min.css, script.min.js
 
 The page is **built ahead of time**: [`build.js`](build.js) reads `config.js` and writes the complete `index.html` with all your content as ordinary HTML. Search engines, social-media link previews and screen readers get the full page immediately, with no client-side rendering. The build runs in two places:
 
-- **On GitHub**, automatically, through the Action in [`docs/build.yml`](docs/build.yml) (installed as `.github/workflows/build.yml`, see Quick start). This is the zero-install route.
+- **On GitHub**, automatically, through the built-in Action [`.github/workflows/build.yml`](.github/workflows/build.yml). This is the zero-install route used in the Quick start.
 - **On your computer**, if you prefer: `npm install` once, then `npm run build`.
 
 The shipped `index.html` is already built from the placeholder content, so the demo works straight away.
@@ -117,7 +116,7 @@ Add a `CNAME` file with your domain (or set it under **Settings → Pages**), th
 
 ## Troubleshooting
 
-- **My changes do not show up.** Did you add `.github/workflows/build.yml` (Quick start, step 2)? Check the **Actions** tab for a green *Build site* run, then hard-refresh (the Pages CDN can take a minute).
+- **My changes do not show up.** Check the **Actions** tab for a green *Build site* run, then hard-refresh (the Pages CDN can take a minute).
 - **The Action fails to push.** See the note under Quick start (Workflow permissions).
 - **Page shows "Your Name".** Make sure you committed to the `main` branch and that Pages is set to `main` / root.
 - **Build warnings** (printed by `build.js`) tell you about missing photos, bad accent colours or a missing site URL.
