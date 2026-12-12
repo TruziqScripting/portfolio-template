@@ -4,6 +4,8 @@ A fast, good-looking one-page **personal brand / portfolio site** that you set u
 
 **[Live demo →](https://truziqscripting.github.io/portfolio-template/)**
 
+**Other styles:** [Travel & lifestyle edition](https://github.com/TruziqScripting/portfolio-template-travel) ([live demo](https://truziqscripting.github.io/portfolio-template-travel/)): warm sand and ocean palette, serif headlines, polaroid hero.
+
 ![Desktop preview](docs/screenshot-desktop.jpg)
 
 <img src="docs/screenshot-mobile.jpg" alt="Mobile preview" width="260">
