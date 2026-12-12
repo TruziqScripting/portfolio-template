@@ -37,7 +37,7 @@ module.exports = {
 
   // Top of the page.
   hero: {
-    badge: "Personal brand",
+    badge: "Personal brand (build test)",
     headline: ["Your headline.", "Your second line."], // shown big, line 2 in grey
     intro: "A short introduction in one or two sentences: who you are and what drives you.",
     secondaryLabel: "About me", // text of the second (outlined) button
