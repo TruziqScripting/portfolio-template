@@ -1,0 +1,46 @@
+name: Build site
+
+# Install as .github/workflows/build.yml. Rebuilds index.html (and optimised images, minified CSS/JS) whenever you change
+# config.js, a photo, or the design files, then commits the result back to main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - config.js
+      - template.html
+      - styles.css
+      - script.js
+      - build.js
+      - optimize-images.js
+      - package.json
+      - assets/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Build site from config.js [skip ci]"
+            git push
+          fi
